@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF6EF">
+  <title>Tip Calculator &amp; Bill Split — Tip on Pre-Tax or Post-Tax, Rounding | SplitNote</title>
+  <meta name="description" content="Free tip calculator and bill splitter: enter the bill, tax rate and tip percent (10/15/18/20/25% or custom), choose tip on pre-tax or post-tax, split between 1–30 people with rounding options, or itemize by person and let tax and tip split proportionally. USD, CAD, GBP, EUR and AUD supported.">
+  <meta name="keywords" content="tip calculator, bill split calculator, split the bill, tip on pre-tax or post-tax, tip calculator with tax, gratuity calculator, restaurant tip calculator, bill splitter, split bill with tip, itemized bill split, rounding tip, 18 percent tip, 20 percent tip, SplitNote">
+  <meta name="author" content="SplitNote">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/tip-split-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SplitNote — Tip &amp; Bill Split Calculator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Tip Calculator &amp; Bill Split — SplitNote">
+  <meta property="og:description" content="Split the bill without the mental math: tip on pre-tax or post-tax, rounding (up to $1 or nearest $0.50), 1–30 people, itemized split with proportional tax and tip.">
+  <meta property="og:url" content="https://koreansumilim.github.io/tip-split-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/tip-split-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SplitNote — tip calculator and bill splitter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tip Calculator &amp; Bill Split — SplitNote">
+  <meta name="twitter:description" content="Tip on pre-tax or post-tax, rounding, 1–30 people and an itemized split that shares tax and tip proportionally.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/tip-split-calc/previews/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SplitNote — Tip & Bill Split Calculator",
+    "url": "https://koreansumilim.github.io/tip-split-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Tip calculator and bill splitter with a tip on pre-tax or post-tax toggle, rounding options (none, round up per person to $1, nearest $0.50), split between 1–30 people, an itemized split that shares tax and tip proportionally, five currencies and a copyable summary text.",
+    "featureList": [
+      "Tip on pre-tax or post-tax toggle",
+      "Tip presets 10 / 15 / 18 / 20 / 25 % plus a custom percent",
+      "Split between 1 and 30 people",
+      "Rounding: none, round each share up to the next whole dollar, or nearest $0.50",
+      "Itemized split: enter each person’s items and tax and tip are shared in proportion to their subtotal",
+      "Currency: USD, CAD, GBP, EUR, AUD",
+      "Copy a plain-text summary for group chats",
+      "Autosaves inputs in the browser (localStorage) — no account, nothing uploaded"
+    ]
+  }
+  </script>
+  <script type="application/ld+json" id="faqJsonLd">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much should I tip at a restaurant?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In the United States, 15–20% of the bill before tax is the usual range for sit-down table service, with 18% a common default for good service. Counter service, takeout and food delivery are often 0–10%. Outside the US customs differ: in the UK and much of Europe a service charge is often already on the bill or 5–10% is optional, and in Australia tipping is optional. Check the receipt for a service charge or gratuity line before tipping on top of it." }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I calculate the tip on the pre-tax or post-tax amount?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Both are widely accepted. The traditional rule is to tip on the pre-tax subtotal, since you are not tipping on the sales tax. Many people and card terminals calculate suggested tips on the post-tax total instead. The difference is small: with a $100 bill and 8.25% tax, an 18% tip is $18.00 on the pre-tax amount and $19.49 on the post-tax amount. SplitNote has a Pre-tax / Post-tax toggle so you can see either." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I split a bill evenly between friends?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Enter the bill amount before tax, the tax rate and the tip percent, then set the number of people (1–30). SplitNote adds tax and tip to get the grand total and divides it by the number of people. For example, a $100 bill with 8.25% tax and an 18% pre-tax tip comes to $126.25, or $31.56 each for four people." }
+      },
+      {
+        "@type": "Question",
+        "name": "What do the rounding options do?",
+        "acceptedAnswer": { "@type": "Answer", "text": "None keeps each share to the cent. Round up per person to $1 rounds every person’s share up to the next whole dollar (for example $31.56 becomes $32.00). Nearest $0.50 snaps each share to the closest half dollar. SplitNote shows the amount collected with rounding and how much extra that is over the exact total." }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the itemized split share tax and tip?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In Itemized split you enter what each person ordered. Tax and tip are then shared in proportion to each person’s subtotal, so someone who ordered a steak pays more of the tax and tip than someone who had a salad. Each person’s share is their items plus their proportional part of the tax and tip, rounded with the rounding option you picked." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which currencies does SplitNote support?",
+        "acceptedAnswer": { "@type": "Answer", "text": "US dollars ($), Canadian dollars (CA$), British pounds (£), euros (€) and Australian dollars (A$). The currency only changes the symbol and the copyable summary — the math is the same." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SplitNote free and is my data saved?",
+        "acceptedAnswer": { "@type": "Answer", "text": "SplitNote is free and needs no account. Everything you type stays in your browser (localStorage) so your settings are restored when you come back. Nothing is sent to a server." }
+      },
+      {
+        "@type": "Question",
+        "name": "What if the restaurant already added a service charge?",
+        "acceptedAnswer": { "@type": "Answer", "text": "If a gratuity or service charge is already included, set the tip to 0% (or only add a small extra if the service was excellent). Some countries expect an extra tip on top of a mandatory service fee, while others do not — when in doubt, ask or check the menu." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{
+      --cream:#fbf6ef; --paper:#ffffff; --card:#fffdf9;
+      --ink:#2c2540; --ink2:#5e5675; --ink3:#8c85a0;
+      --line:#eadfd2; --line2:#f4ece2;
+      --lav:#7b5cd6; --lav-soft:#efe7ff; --lav-line:#d6c7f4; --lav-ink:#4b3591;
+      --peach:#ee8763; --peach-soft:#ffe8dd; --peach-line:#f8cbb7; --peach-ink:#9a4a2c;
+      --mint:#3fa98f; --mint-soft:#e2f5ef; --mint-line:#b9e2d6; --mint-ink:#1f6b58;
+      --butter:#e9b949; --butter-soft:#fff3d1; --butter-line:#f0d99a;
+      --r:22px; --shadow:0 20px 44px -30px rgba(60,40,90,.42);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --cream:#17141f; --paper:#211d2c; --card:#1e1a28;
+        --ink:#f3effa; --ink2:#c9c1dc; --ink3:#9a92b0;
+        --line:#3a334c; --line2:#2b2539;
+        --lav:#b7a0ff; --lav-soft:#2c2544; --lav-line:#4a3d72; --lav-ink:#d8cbff;
+        --peach:#ffa585; --peach-soft:#3a2620; --peach-line:#6b4132; --peach-ink:#ffc7b2;
+        --mint:#6fd3bb; --mint-soft:#1c332d; --mint-line:#2d5a4d; --mint-ink:#a6e8d8;
+        --butter:#ffd77a; --butter-soft:#3a2f16; --butter-line:#5c4a24;
+        --shadow:0 20px 44px -30px rgba(0,0,0,.7);
+      }
+    }
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0; color:var(--ink); font-size:16px; line-height:1.55;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(560px 380px at 100% -4%, var(--lav-soft) 0%, transparent 62%),
+        radial-gradient(480px 340px at -6% 12%, var(--peach-soft) 0%, transparent 62%),
+        radial-gradient(460px 320px at 92% 62%, var(--mint-soft) 0%, transparent 60%),
+        var(--cream);
+      background-attachment:fixed;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--lav-ink)}
+    .wrap{max-width:920px;margin:0 auto;padding:0 18px}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+    /* ---------- header ---------- */
+    .site-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+    .brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--lav) 0%,var(--peach) 100%);box-shadow:0 10px 20px -12px rgba(123,92,214,.7)}
+    .brand-mark svg{width:26px;height:26px;display:block}
+    .brand small{display:block;font-weight:600;font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
+    .head-pill{font-size:12px;font-weight:700;color:var(--lav-ink);background:var(--lav-soft);border:1px solid var(--lav-line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+
+    /* ---------- hero ---------- */
+    .hero{padding:14px 0 10px}
+    .hero h1{font-size:clamp(30px,6vw,46px);line-height:1.08;letter-spacing:-.03em;margin:6px 0 10px;font-weight:850}
+    .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--lav),var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{margin:0;color:var(--ink2);font-size:15.5px;max-width:640px}
+    .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .hchip{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid}
+    .hc1{background:var(--lav-soft);border-color:var(--lav-line);color:var(--lav-ink)}
+    .hc2{background:var(--peach-soft);border-color:var(--peach-line);color:var(--peach-ink)}
+    .hc3{background:var(--mint-soft);border-color:var(--mint-line);color:var(--mint-ink)}
+    .hc4{background:var(--butter-soft);border-color:var(--butter-line);color:#7a5a10}
+
+    /* ---------- cards ---------- */
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin:14px 0;box-shadow:var(--shadow)}
+    .card h2{font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+    .card h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--lav);display:inline-block}
+    .card h2 .dot.peach{background:var(--peach)}
+    .card h2 .dot.mint{background:var(--mint)}
+    .sub{color:var(--ink3);font-size:13px;margin:-6px 0 12px}
+
+    .field{margin:14px 0 0}
+    .lbl{display:block;font-size:12.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+    .hint{font-size:12.5px;color:var(--ink3);margin:6px 0 0}
+    input[type="number"], input[type="text"], select{
+      width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);
+      border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;min-height:46px;
+      outline:none;transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    input:focus, select:focus{border-color:var(--lav);box-shadow:0 0 0 3px var(--lav-soft)}
+    select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink3) 50%),linear-gradient(135deg,var(--ink3) 50%,transparent 50%);
+      background-position:calc(100% - 18px) 20px, calc(100% - 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .money{position:relative}
+    .money .sym{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--ink3);pointer-events:none;font-size:15px}
+    .money input{padding-left:44px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+    .cur-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .cur-head h2{margin:0}
+    .cur-wrap{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.02em}
+    .cur-wrap select{min-height:38px;padding:6px 34px 6px 12px;font-size:14px;width:auto;border-radius:999px}
+
+    /* chips */
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink2);border-radius:999px;padding:9px 15px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;min-height:42px;transition:all .12s ease}
+    .chip:hover{border-color:var(--lav-line)}
+    .chip[aria-pressed="true"]{background:var(--lav);border-color:var(--lav);color:#fff;box-shadow:0 8px 16px -10px rgba(123,92,214,.8)}
+    .tip-custom{margin-top:8px;display:flex;align-items:center;gap:8px}
+    .tip-custom input{max-width:140px}
+    .tip-custom span{font-size:13px;color:var(--ink3);font-weight:700}
+
+    /* segmented */
+    .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--line2);border-radius:16px;padding:5px}
+    .seg button{border:0;background:transparent;border-radius:12px;padding:10px 8px;font:inherit;font-size:14px;font-weight:800;color:var(--ink2);cursor:pointer;min-height:44px}
+    .seg button[aria-pressed="true"]{background:var(--paper);color:var(--lav-ink);box-shadow:0 6px 14px -10px rgba(60,40,90,.5)}
+    .seg.peach button[aria-pressed="true"]{color:var(--peach-ink)}
+
+    /* stepper */
+    .stepper{display:flex;align-items:center;gap:8px;max-width:220px}
+    .stepper button{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-size:22px;font-weight:800;color:var(--lav-ink);cursor:pointer;line-height:1}
+    .stepper button:active{transform:scale(.96)}
+    .stepper input{text-align:center;font-size:20px;font-weight:800;min-height:46px}
+
+    /* tabs */
+    .tabs{display:flex;gap:8px;margin:18px 0 4px}
+    .tabs button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 10px;font:inherit;font-size:14.5px;font-weight:800;color:var(--ink2);cursor:pointer;min-height:48px}
+    .tabs button[aria-selected="true"]{background:var(--lav-soft);border-color:var(--lav-line);color:var(--lav-ink)}
+    .tabs button[aria-selected="true"]::before{content:"● ";font-size:10px;vertical-align:2px}
+
+    /* ticket */
+    .ticket{background:var(--paper);border-style:dashed;border-width:1.5px;position:relative}
+    .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);transform:translateY(-50%);z-index:1}
+    .ticket::before{left:-11px;clip-path:inset(0 0 0 0)}
+    .ticket::after{right:-11px}
+    .lines{list-style:none;margin:0;padding:0}
+    .lines li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--ink2)}
+    .lines li span:last-child{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+    .lines li.sub2{padding:2px 0 2px 14px;font-size:13px;border-bottom:0;color:var(--ink3)}
+    .lines li.total{border-bottom:0;border-top:2px solid var(--ink);margin-top:4px;padding-top:12px;font-weight:800;color:var(--ink)}
+    .lines li.total span:last-child{font-size:18px}
+    .per{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:14px 16px;border-radius:18px;background:var(--lav-soft);border:1px solid var(--lav-line)}
+    .per span{font-size:13.5px;font-weight:800;color:var(--lav-ink);text-transform:uppercase;letter-spacing:.03em}
+    .per b{font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--lav-ink)}
+    .round-note{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
+    .btn{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;background:var(--lav);color:#fff;font:inherit;font-size:15px;font-weight:800;padding:13px 16px;min-height:48px;cursor:pointer}
+    .btn:hover{filter:brightness(1.05)}
+    .btn.ghost{background:var(--paper);color:var(--lav-ink);border:1.5px solid var(--lav-line)}
+    .btn.peach{background:var(--peach)}
+
+    /* itemized */
+    .item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+    .item-head h2{margin:0}
+    .add-person{border:1.5px solid var(--lav-line);background:var(--lav-soft);color:var(--lav-ink);border-radius:999px;font:inherit;font-size:13.5px;font-weight:800;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+    .person{border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:12px;background:var(--paper)}
+    .p-head{display:flex;gap:8px;align-items:center}
+    .p-head input{flex:1;font-weight:800}
+    .p-sub{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink3);white-space:nowrap}
+    .p-remove{border:0;background:var(--line2);color:var(--ink2);width:36px;height:36px;border-radius:10px;font-size:18px;cursor:pointer;flex:none}
+    .p-items{margin-top:8px}
+    .i-row{display:grid;grid-template-columns:1fr 108px 36px;gap:6px;margin-top:6px}
+    .i-row input{min-height:42px;padding:8px 10px;font-size:14.5px}
+    .i-row .i-amt{text-align:right;font-variant-numeric:tabular-nums}
+    .i-del{border:0;background:transparent;color:var(--ink3);font-size:18px;cursor:pointer;border-radius:10px}
+    .add-item{margin-top:8px;border:1.5px dashed var(--line);background:transparent;color:var(--ink2);border-radius:12px;font:inherit;font-size:13.5px;font-weight:800;padding:8px 12px;min-height:40px;cursor:pointer;width:100%}
+    .p-share{margin-top:10px;font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .p-share b{font-variant-numeric:tabular-nums;color:var(--ink)}
+    .share-list{list-style:none;margin:12px 0 0;padding:0}
+    .share-list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+    .share-list li:last-child{border-bottom:0}
+    .share-list .who{font-weight:800}
+    .share-list .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .share-list .detail{display:block;font-size:12px;color:var(--ink3);font-weight:500}
+    .empty-item{color:var(--ink3);font-size:13.5px;margin:12px 0 0}
+
+    /* promo */
+    .promo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+      border:1px solid var(--peach-line);border-radius:var(--r);padding:18px 18px;margin:14px 0;
+      background:linear-gradient(135deg,var(--peach-soft) 0%,var(--lav-soft) 100%)}
+    .promo .pv{flex:1 1 340px;min-width:0}
+    .promo .badge{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--peach-line);color:var(--peach-ink);margin-bottom:6px}
+    .promo h2{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+    .promo p{margin:0;font-size:13px;color:var(--ink2)}
+    .promo .note{font-size:11.5px;color:var(--ink3);margin-top:6px}
+    .promo a.cta{display:inline-block;background:var(--peach);color:#fff;font-weight:800;font-size:14px;text-decoration:none;padding:11px 18px;border-radius:999px;white-space:nowrap;min-height:46px}
+    .promo .act{flex:0 0 auto;width:100%;max-width:220px;text-align:center}
+    @media (max-width:560px){ .promo .act{max-width:none} .promo a.cta{display:block} }
+
+    /* faq */
+    details{border-top:1px dashed var(--line);padding:12px 0}
+    details:first-of-type{border-top:0;padding-top:2px}
+    summary{cursor:pointer;font-weight:800;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font-size:20px;color:var(--lav);font-weight:700}
+    details[open] summary::after{content:"–"}
+    details p{margin:8px 0 0;font-size:13.8px;color:var(--ink2)}
+
+    /* footer */
+    footer{padding:20px 0 46px;color:var(--ink3);font-size:12px;text-align:center}
+    footer p{margin:4px 0}
+    .a2hs-slot{margin-top:10px}
+    [data-a2hs]{--a2hs-bg:#FFFFFF;--a2hs-ink:#4b3591;--a2hs-line:#d6c7f4;--a2hs-line-strong:#bda7ee;--a2hs-focus:rgba(123,92,214,.45)}
+
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;
+      background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;transition:all .2s ease;z-index:50;max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    @media (min-width:760px){
+      .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+      .two-col .card{margin:0}
+      .two-col{margin:14px 0}
+    }
+    @media (max-width:759px){
+      .two-col .card{margin:14px 0}
+    }
+    @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><rect x="14" y="8" width="36" height="48" rx="6" fill="#FFFDFA"/><path d="M20 22h24M20 30h16M20 38h12" stroke="#7B5CD6" stroke-width="3.4" stroke-linecap="round"/><path d="M38 46l4 4 8-9" stroke="#EE8763" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>SplitNote<small>Tip &amp; bill split calculator</small></span>
+    </a>
+    <span class="head-pill">Free · No signup</span>
+  </header>
+
+  <section class="hero">
+    <h1>Split the bill, <em>not the friendship.</em></h1>
+    <p>Tip on the pre-tax or post-tax amount, round each share up to a whole dollar, or itemize what everyone ordered — SplitNote does the math so nobody has to argue over $0.37.</p>
+    <div class="hero-chips">
+      <span class="hchip hc1">Pre-tax vs post-tax tip</span>
+      <span class="hchip hc2">Rounding: $1 · $0.50</span>
+      <span class="hchip hc3">1–30 people</span>
+      <span class="hchip hc4">USD · CAD · GBP · EUR · AUD</span>
+    </div>
+  </section>
+
+  <!-- ============ Settings ============ -->
+  <section class="card" aria-labelledby="sec-settings">
+    <div class="cur-head">
+      <h2 id="sec-settings"><span class="dot"></span>Bill settings</h2>
+      <label class="cur-wrap" for="currency">Currency
+        <select id="currency" aria-label="Currency">
+          <option value="USD">$ USD</option>
+          <option value="CAD">CA$ CAD</option>
+          <option value="GBP">£ GBP</option>
+          <option value="EUR">€ EUR</option>
+          <option value="AUD">A$ AUD</option>
+        </select>
+      </label>
+    </div>
+    <p class="sub">These settings apply to both Quick split and Itemized split.</p>
+
+    <div class="row2">
+      <div class="field">
+        <label class="lbl" for="tax-rate">Tax rate (%)</label>
+        <input type="number" id="tax-rate" inputmode="decimal" min="0" max="50" step="0.01" value="8.25">
+      </div>
+      <div class="field">
+        <label class="lbl" for="rounding">Rounding</label>
+        <select id="rounding">
+          <option value="none">None (keep the cents)</option>
+          <option value="up1">Round each share up to $1</option>
+          <option value="half">Nearest $0.50</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lbl" id="lbl-tip">Tip %</span>
+      <div class="chips" role="group" aria-labelledby="lbl-tip" id="tip-chips">
+        <button type="button" class="chip" data-tip="10" aria-pressed="false">10%</button>
+        <button type="button" class="chip" data-tip="15" aria-pressed="false">15%</button>
+        <button type="button" class="chip" data-tip="18" aria-pressed="true">18%</button>
+        <button type="button" class="chip" data-tip="20" aria-pressed="false">20%</button>
+        <button type="button" class="chip" data-tip="25" aria-pressed="false">25%</button>
+        <button type="button" class="chip" data-tip="custom" aria-pressed="false">Custom</button>
+      </div>
+      <div class="tip-custom" id="tip-custom-wrap" hidden>
+        <input type="number" id="tip-custom" inputmode="decimal" min="0" max="100" step="0.5" placeholder="e.g. 22" aria-label="Custom tip percent">
+        <span>%</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lbl" id="lbl-tipon">Tip calculated on</span>
+      <div class="seg peach" role="group" aria-labelledby="lbl-tipon" id="tipon-seg">
+        <button type="button" data-tipon="pre" aria-pressed="true">Pre-tax amount</button>
+        <button type="button" data-tipon="post" aria-pressed="false">Post-tax amount</button>
+      </div>
+      <p class="hint" id="tipon-hint">Traditional rule: tip on the subtotal before sales tax. Switch to post-tax if that is your habit.</p>
+    </div>
+  </section>
+
+  <!-- ============ Tabs ============ -->
+  <div class="tabs" role="tablist" aria-label="Split mode">
+    <button type="button" role="tab" id="tab-quick" aria-controls="panel-quick" aria-selected="true">Quick split</button>
+    <button type="button" role="tab" id="tab-item" aria-controls="panel-item" aria-selected="false">Itemized split</button>
+  </div>
+
+  <!-- ============ Quick split ============ -->
+  <section id="panel-quick" role="tabpanel" aria-labelledby="tab-quick">
+    <div class="two-col">
+      <div class="card">
+        <h2><span class="dot peach"></span>Your bill</h2>
+        <div class="field">
+          <label class="lbl" for="bill">Bill amount (before tax)</label>
+          <div class="money">
+            <span class="sym" id="bill-sym">$</span>
+            <input type="number" id="bill" inputmode="decimal" min="0" step="0.01" value="100" aria-describedby="bill-hint">
+          </div>
+          <p class="hint" id="bill-hint">Use the subtotal on the receipt — tax is added from the rate above.</p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="people">Split between (people)</label>
+          <div class="stepper">
+            <button type="button" id="people-minus" aria-label="Fewer people">−</button>
+            <input type="number" id="people" inputmode="numeric" min="1" max="30" step="1" value="4" aria-label="Number of people (1 to 30)">
+            <button type="button" id="people-plus" aria-label="More people">+</button>
+          </div>
+          <p class="hint">From 1 to 30 people.</p>
+        </div>
+      </div>
+
+      <div class="card ticket" aria-live="polite" aria-labelledby="quick-tally-title">
+        <h2 id="quick-tally-title"><span class="dot mint"></span>The tally</h2>
+        <ul class="lines" id="quick-lines"></ul>
+        <div class="per"><span>Per person</span><b id="quick-per">$31.56</b></div>
+        <p class="round-note" id="quick-round-note"></p>
+        <button type="button" class="btn" id="quick-copy">Copy summary</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Itemized split ============ -->
+  <section id="panel-item" role="tabpanel" aria-labelledby="tab-item" hidden>
+    <div class="card">
+      <div class="item-head">
+        <h2><span class="dot peach"></span>Who ordered what</h2>
+        <button type="button" class="add-person" id="add-person">+ Add person</button>
+      </div>
+      <p class="sub">Add each person’s items. Tax and tip are shared in proportion to each person’s subtotal.</p>
+      <div id="people-list"></div>
+    </div>
+
+    <div class="card ticket" aria-live="polite" aria-labelledby="item-tally-title">
+      <h2 id="item-tally-title"><span class="dot mint"></span>Itemized tally</h2>
+      <ul class="lines" id="item-lines"></ul>
+      <ul class="share-list" id="item-shares"></ul>
+      <p class="empty-item" id="item-empty" hidden>Enter at least one item amount to see the split.</p>
+      <p class="round-note" id="item-round-note"></p>
+      <button type="button" class="btn" id="item-copy">Copy summary</button>
+    </div>
+  </section>
+
+  <!-- ============ Own product ============ -->
+  <aside class="promo" id="shopwidget-card" aria-label="ShopWidget Pack">
+    <div class="pv">
+      <span class="badge">Made by the same maker</span>
+      <h2>ShopWidget Pack — $12</h2>
+      <p>A little set of shop widgets and calculators for small online stores: fee and profit cards, tip and tax notes, and copy-paste HTML blocks for a product page.</p>
+      <p class="note">One-time purchase on Gumroad · digital download</p>
+    </div>
+    <div class="act">
+      <a class="cta" id="shopwidget-link" href="https://standby76.gumroad.com/l/shop-widgets-pack" target="_blank" rel="noopener">See ShopWidget Pack →</a>
+    </div>
+  </aside>
+
+  <!-- ============ FAQ ============ -->
+  <section class="card" aria-labelledby="sec-faq">
+    <h2 id="sec-faq"><span class="dot"></span>Tip &amp; split questions</h2>
+    <details open>
+      <summary>How much should I tip at a restaurant?</summary>
+      <p>In the United States, 15–20% of the bill before tax is the usual range for sit-down table service, with 18% a common default for good service. Counter service, takeout and delivery are often 0–10%. Outside the US customs differ: in the UK and much of Europe a service charge is often already on the bill or 5–10% is optional, and in Australia tipping is optional. Check the receipt for a service charge or gratuity line before tipping on top of it.</p>
+    </details>
+    <details>
+      <summary>Should I calculate the tip on the pre-tax or post-tax amount?</summary>
+      <p>Both are widely accepted. The traditional rule is to tip on the pre-tax subtotal, since you are not tipping on the sales tax. Many people and card terminals calculate suggested tips on the post-tax total instead. The difference is small: with a $100 bill and 8.25% tax, an 18% tip is $18.00 on the pre-tax amount and $19.49 on the post-tax amount. Use the <b>Pre-tax / Post-tax</b> toggle above to see either.</p>
+    </details>
+    <details>
+      <summary>How do I split a bill evenly between friends?</summary>
+      <p>Enter the bill amount before tax, the tax rate and the tip percent, then set the number of people (1–30). SplitNote adds tax and tip to get the grand total and divides it by the number of people. For example, a $100 bill with 8.25% tax and an 18% pre-tax tip comes to $126.25, or $31.56 each for four people.</p>
+    </details>
+    <details>
+      <summary>What do the rounding options do?</summary>
+      <p><b>None</b> keeps each share to the cent. <b>Round up per person to $1</b> rounds every person’s share up to the next whole dollar (for example $31.56 becomes $32.00). <b>Nearest $0.50</b> snaps each share to the closest half dollar. SplitNote shows the amount collected with rounding and how much extra that is over the exact total.</p>
+    </details>
+    <details>
+      <summary>How does the itemized split share tax and tip?</summary>
+      <p>In <b>Itemized split</b> you enter what each person ordered. Tax and tip are then shared in proportion to each person’s subtotal, so someone who ordered a steak pays more of the tax and tip than someone who had a salad. Each person’s share is their items plus their proportional part of the tax and tip, rounded with the rounding option you picked.</p>
+    </details>
+    <details>
+      <summary>Which currencies does SplitNote support?</summary>
+      <p>US dollars ($), Canadian dollars (CA$), British pounds (£), euros (€) and Australian dollars (A$). The currency only changes the symbol and the copyable summary — the math is the same.</p>
+    </details>
+    <details>
+      <summary>Is SplitNote free and is my data saved?</summary>
+      <p>SplitNote is free and needs no account. Everything you type stays in your browser (localStorage) so your settings are restored when you come back. Nothing is sent to a server.</p>
+    </details>
+    <details>
+      <summary>What if the restaurant already added a service charge?</summary>
+      <p>If a gratuity or service charge is already included, set the tip to 0% (or only add a small extra if the service was excellent). Some countries expect an extra tip on top of a mandatory service fee, while others do not — when in doubt, ask or check the menu.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><b>SplitNote</b> · Tip &amp; bill split calculator</p>
+    <p>For estimates only. Tipping customs, service charges and tax rules vary by country, city and restaurant — check your receipt.</p>
+    <p>Your inputs stay in this browser only · no account · nothing uploaded.</p>
+    <div class="a2hs-slot" data-a2hs data-a2hs-lang="en"></div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'splitnote.v1.state';
+  var SYM = { USD:'$', CAD:'CA$', GBP:'\u00a3', EUR:'\u20ac', AUD:'A$' };
+  var ROUND_LABEL = { none:'None', up1:'Round up to $1', half:'Nearest $0.50' };
+  var TIP_PRESETS = [10, 15, 18, 20, 25];
+
+  function defaultPerson(i){
+    return { name: 'Person ' + (i + 1), items: [ { name:'', amount:'' } ] };
+  }
+  var state = {
+    tab: 'quick',
+    currency: 'USD',
+    bill: 100,
+    taxRate: 8.25,
+    tipPct: 18,
+    tipCustom: 22,
+    tipMode: 'preset',   /* preset | custom */
+    tipOn: 'pre',        /* pre | post */
+    people: 4,
+    rounding: 'none',    /* none | up1 | half */
+    itemPeople: [ { name:'Alex', items:[ {name:'Pasta', amount:24}, {name:'Wine', amount:11} ] },
+                  { name:'Sam',  items:[ {name:'Steak', amount:32} ] },
+                  { name:'Jo',   items:[ {name:'Salad', amount:12} ] } ]
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function num(v){ var n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? 0 : n; }
+  function r2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function clamp(n, lo, hi){ return Math.min(hi, Math.max(lo, n)); }
+  function sym(){ return SYM[state.currency] || '$'; }
+  function money(n){
+    var v = Math.abs(Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return sym() + v;
+  }
+  function signed(n){
+    var x = r2(Number(n) || 0);
+    if(Math.abs(x) < 0.005) return money(0);
+    return (x < 0 ? '\u2212' : '+') + money(Math.abs(x));
+  }
+  function pct(n){ var x = Math.round((Number(n) || 0) * 100) / 100; return x + '%'; }
+
+  function applyRounding(raw){
+    if(state.rounding === 'up1') return Math.ceil(raw - 1e-9);
+    if(state.rounding === 'half') return Math.round(raw * 2) / 2;
+    return r2(raw);
+  }
+  function tipPctValue(){ return state.tipMode === 'custom' ? Math.max(0, Math.min(100, num(state.tipCustom))) : num(state.tipPct); }
+
+  /* ---------- Quick split math ---------- */
+  function calcQuick(){
+    var bill = Math.max(0, r2(num(state.bill)));
+    var taxRate = Math.max(0, num(state.taxRate));
+    var tipPct = tipPctValue();
+    var tax = r2(bill * taxRate / 100);
+    var tipBase = state.tipOn === 'post' ? r2(bill + tax) : bill;
+    var tip = r2(tipBase * tipPct / 100);
+    var total = r2(bill + tax + tip);
+    var people = clamp(Math.round(num(state.people)) || 1, 1, 30);
+    var raw = total / people;
+    var per = applyRounding(raw);
+    var collected = r2(per * people);
+    return { bill:bill, taxRate:taxRate, tipPct:tipPct, tax:tax, tip:tip, total:total,
+             people:people, raw:raw, per:per, collected:collected, diff: r2(collected - total) };
+  }
+
+  /* ---------- Itemized split math ---------- */
+  function calcItem(){
+    var subtotal = 0;
+    state.itemPeople.forEach(function(p){
+      (p.items || []).forEach(function(it){ subtotal += Math.max(0, num(it.amount)); });
+    });
+    subtotal = r2(subtotal);
+    var taxRate = Math.max(0, num(state.taxRate));
+    var tipPct = tipPctValue();
+    var tax = r2(subtotal * taxRate / 100);
+    var tipBase = state.tipOn === 'post' ? r2(subtotal + tax) : subtotal;
+    var tip = r2(tipBase * tipPct / 100);
+    var total = r2(subtotal + tax + tip);
+    var n = state.itemPeople.length || 1;
+    var shares = state.itemPeople.map(function(p){
+      var ps = 0;
+      (p.items || []).forEach(function(it){ ps += Math.max(0, num(it.amount)); });
+      ps = r2(ps);
+      var share = subtotal > 0 ? ps / subtotal : 1 / n;
+      var pTax = r2(tax * share);
+      var pTip = r2(tip * share);
+      var rawTotal = r2(ps + pTax + pTip);
+      var rounded = applyRounding(rawTotal);
+      return { name: (p.name || '').trim() || 'Person', sub: ps, share: share, tax: pTax, tip: pTip,
+               raw: rawTotal, rounded: rounded };
+    });
+    var collected = r2(shares.reduce(function(s, x){ return s + x.rounded; }, 0));
+    return { subtotal:subtotal, taxRate:taxRate, tipPct:tipPct, tax:tax, tip:tip, total:total,
+             shares:shares, collected:collected, diff: r2(collected - total) };
+  }
+
+  /* ---------- render: settings ---------- */
+  function renderSettings(){
+    $('currency').value = state.currency;
+    $('bill-sym').textContent = sym();
+    if(document.activeElement !== $('tax-rate')) $('tax-rate').value = state.taxRate;
+    $('rounding').value = state.rounding;
+    document.querySelectorAll('#tip-chips .chip').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.tip === (state.tipMode === 'custom' ? 'custom' : String(state.tipPct))));
+    });
+    $('tip-custom-wrap').hidden = state.tipMode !== 'custom';
+    if(document.activeElement !== $('tip-custom')) $('tip-custom').value = state.tipCustom;
+    document.querySelectorAll('#tipon-seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.tipon === state.tipOn));
+    });
+    $('tipon-hint').textContent = state.tipOn === 'post'
+      ? 'Tip is calculated on the amount including tax (some people and card terminals do this).'
+      : 'Traditional rule: tip on the subtotal before sales tax. Switch to post-tax if that is your habit.';
+  }
+
+  /* ---------- render: quick ---------- */
+  function renderQuick(){
+    if(document.activeElement !== $('bill')) $('bill').value = state.bill;
+    if(document.activeElement !== $('people')) $('people').value = state.people;
+    var r = calcQuick();
+    var onLabel = state.tipOn === 'post' ? 'on post-tax' : 'on pre-tax';
+    var lines = [];
+    lines.push('<li><span>Bill (before tax)</span><span>' + money(r.bill) + '</span></li>');
+    lines.push('<li><span>Tax (' + pct(r.taxRate) + ')</span><span>' + money(r.tax) + '</span></li>');
+    lines.push('<li><span>Tip (' + pct(r.tipPct) + ', ' + onLabel + ')</span><span>' + money(r.tip) + '</span></li>');
+    if(state.tipOn === 'post') lines.push('<li class="sub2"><span>Tip base = ' + money(r.bill) + ' + ' + money(r.tax) + ' tax</span><span>' + money(r.bill + r.tax) + '</span></li>');
+    lines.push('<li class="total"><span>Total</span><span>' + money(r.total) + '</span></li>');
+    lines.push('<li><span>Split between</span><span>' + r.people + (r.people === 1 ? ' person' : ' people') + '</span></li>');
+    var basePer = r.total / r.people;
+    if(state.rounding !== 'none') lines.push('<li class="sub2"><span>Exact share ' + money(r2(basePer)) + ' → ' + ROUND_LABEL[state.rounding] + '</span><span>' + money(r.per) + '</span></li>');
+    $('quick-lines').innerHTML = lines.join('');
+    $('quick-per').textContent = money(r.per);
+    var note;
+    if(state.rounding === 'none'){
+      note = 'Exact split: ' + money(r.total) + ' ÷ ' + r.people + ' = ' + money(r2(basePer)) + ' each.';
+      if(Math.abs(r.diff) >= 0.005) note += ' (Rounded shares total ' + money(r.collected) + ' — ' + signed(r.diff) + ' vs the bill.)';
+    }else{
+      note = 'Rounded total: ' + money(r.per) + ' × ' + r.people + ' = ' + money(r.collected) + ' (' + signed(r.diff) + ' vs ' + money(r.total) + ').';
+    }
+    $('quick-round-note').textContent = note;
+  }
+
+  /* ---------- render: itemized ---------- */
+  function renderItem(){
+    var box = $('people-list');
+    var focusedId = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fkey : null;
+    var html = state.itemPeople.map(function(p, pi){
+      var rows = p.items.map(function(it, ii){
+        return '<div class="i-row">' +
+          '<input type="text" class="i-name" placeholder="Item (e.g. Pasta)" value="' + esc(it.name) + '" data-fkey="n-' + pi + '-' + ii + '" data-pi="' + pi + '" data-ii="' + ii + '" aria-label="Item name for person ' + (pi + 1) + '">' +
+          '<input type="number" class="i-amt" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="' + esc(it.amount) + '" data-fkey="a-' + pi + '-' + ii + '" data-pi="' + pi + '" data-ii="' + ii + '" aria-label="Item amount for person ' + (pi + 1) + '">' +
+          '<button type="button" class="i-del" data-del-item="' + pi + ':' + ii + '" aria-label="Remove item">×</button>' +
+          '</div>';
+      }).join('');
+      var ps = 0; (p.items || []).forEach(function(it){ ps += Math.max(0, num(it.amount)); });
+      return '<div class="person" data-pi="' + pi + '">' +
+        '<div class="p-head">' +
+          '<input type="text" class="p-name" value="' + esc(p.name) + '" data-fkey="name-' + pi + '" data-pi="' + pi + '" aria-label="Person ' + (pi + 1) + ' name">' +
+          '<span class="p-sub">' + money(ps) + '</span>' +
+          '<button type="button" class="p-remove" data-del-person="' + pi + '" aria-label="Remove ' + esc(p.name || ('person ' + (pi + 1))) + '">×</button>' +
+        '</div>' +
+        '<div class="p-items">' + rows + '</div>' +
+        '<button type="button" class="add-item" data-add-item="' + pi + '">+ Add item</button>' +
+        '<div class="p-share" data-share="' + pi + '"></div>' +
+      '</div>';
+    }).join('');
+    box.innerHTML = html;
+    if(focusedId){
+      var el = box.querySelector('[data-fkey="' + focusedId + '"]');
+      if(el) el.focus();
+    }
+
+    var r = calcItem();
+    var onLabel = state.tipOn === 'post' ? 'on post-tax' : 'on pre-tax';
+    var lines = [];
+    lines.push('<li><span>Items subtotal</span><span>' + money(r.subtotal) + '</span></li>');
+    lines.push('<li><span>Tax (' + pct(r.taxRate) + ')</span><span>' + money(r.tax) + '</span></li>');
+    lines.push('<li><span>Tip (' + pct(r.tipPct) + ', ' + onLabel + ')</span><span>' + money(r.tip) + '</span></li>');
+    lines.push('<li class="total"><span>Total</span><span>' + money(r.total) + '</span></li>');
+    $('item-lines').innerHTML = lines.join('');
+
+    $('item-shares').innerHTML = r.shares.map(function(s){
+      var sharePct = Math.round(s.share * 1000) / 10;
+      var detail = 'Items ' + money(s.sub) + ' + tax ' + money(s.tax) + ' + tip ' + money(s.tip) + ' (' + sharePct + '% of subtotal)';
+      var label = s.name;
+      if(state.rounding !== 'none' && Math.abs(s.rounded - s.raw) >= 0.005){
+        detail += ' → ' + ROUND_LABEL[state.rounding] + ': ' + money(s.raw) + ' to ' + money(s.rounded);
+      }
+      return '<li><span><span class="who">' + esc(label) + '</span><span class="detail">' + detail + '</span></span>' +
+             '<span class="amt">' + money(s.rounded) + '</span></li>';
+    }).join('');
+    $('item-empty').hidden = r.subtotal > 0;
+
+    // per-person share text inside each person card
+    document.querySelectorAll('[data-share]').forEach(function(el){
+      var i = parseInt(el.dataset.share, 10);
+      var s = r.shares[i];
+      if(!s) return;
+      el.innerHTML = '<span>' + esc(s.name) + ' pays</span><b>' + money(s.rounded) + '</b>';
+    });
+
+    var note = '';
+    if(r.subtotal > 0){
+      if(state.rounding === 'none'){
+        note = 'Tax and tip are shared by each person’s share of the subtotal. Rounded shares total ' + money(r.collected) + ' (' + signed(r.diff) + ' vs ' + money(r.total) + ').';
+      }else{
+        note = 'Rounded total collected: ' + money(r.collected) + ' (' + signed(r.diff) + ' vs ' + money(r.total) + ').';
+      }
+    }
+    $('item-round-note').textContent = note;
+  }
+
+  function esc(v){
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------- summary text ---------- */
+  function quickSummary(){
+    var r = calcQuick();
+    var onLabel = state.tipOn === 'post' ? 'on post-tax' : 'on pre-tax';
+    var out = [];
+    out.push('SplitNote — ' + state.currency + ' bill split');
+    out.push('Bill (before tax): ' + money(r.bill));
+    out.push('Tax ' + pct(r.taxRate) + ': ' + money(r.tax));
+    out.push('Tip ' + pct(r.tipPct) + ' ' + onLabel + ': ' + money(r.tip));
+    out.push('Total: ' + money(r.total));
+    out.push('Split ' + r.people + ' way' + (r.people === 1 ? '' : 's') + ': ' + money(r.per) + ' each' +
+      (state.rounding === 'none' ? '' : ' (' + ROUND_LABEL[state.rounding] + ', ' + money(r.collected) + ' collected)'));
+    out.push('#SplitNote');
+    return out.join('\n');
+  }
+  function itemSummary(){
+    var r = calcItem();
+    var onLabel = state.tipOn === 'post' ? 'on post-tax' : 'on pre-tax';
+    var out = [];
+    out.push('SplitNote — ' + state.currency + ' itemized split');
+    out.push('Subtotal: ' + money(r.subtotal));
+    out.push('Tax ' + pct(r.taxRate) + ': ' + money(r.tax));
+    out.push('Tip ' + pct(r.tipPct) + ' ' + onLabel + ': ' + money(r.tip));
+    out.push('Total: ' + money(r.total));
+    r.shares.forEach(function(s){
+      out.push('- ' + s.name + ': ' + money(s.rounded));
+    });
+    if(state.rounding !== 'none') out.push('Collected with rounding: ' + money(r.collected));
+    out.push('#SplitNote');
+    return out.join('\n');
+  }
+
+  /* ---------- copy + toast ---------- */
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._tm); toast._tm = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    }catch(e){ return false; }
+  }
+
+  /* ---------- storage ---------- */
+  function load(){
+    try{
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if(!o || typeof o !== 'object') return;
+      if(o.tab === 'quick' || o.tab === 'item') state.tab = o.tab;
+      if(SYM[o.currency]) state.currency = o.currency;
+      if(o.bill !== undefined) state.bill = Math.max(0, num(o.bill));
+      if(o.taxRate !== undefined) state.taxRate = Math.max(0, num(o.taxRate));
+      if(o.tipPct !== undefined) state.tipPct = num(o.tipPct);
+      if(o.tipCustom !== undefined) state.tipCustom = num(o.tipCustom);
+      if(o.tipMode === 'preset' || o.tipMode === 'custom') state.tipMode = o.tipMode;
+      if(o.tipOn === 'pre' || o.tipOn === 'post') state.tipOn = o.tipOn;
+      if(o.people !== undefined) state.people = clamp(Math.round(num(o.people)) || 1, 1, 30);
+      if(o.rounding === 'none' || o.rounding === 'up1' || o.rounding === 'half') state.rounding = o.rounding;
+      if(Array.isArray(o.itemPeople) && o.itemPeople.length){
+        var pp = o.itemPeople.slice(0, 30).map(function(p, i){
+          var items = Array.isArray(p.items) && p.items.length ? p.items.slice(0, 60).map(function(it){
+            return { name: String(it && it.name != null ? it.name : '').slice(0, 80), amount: it && it.amount != null ? it.amount : '' };
+          }) : [ { name:'', amount:'' } ];
+          return { name: String(p.name != null ? p.name : ('Person ' + (i + 1))).slice(0, 40), items: items };
+        });
+        state.itemPeople = pp;
+      }
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  /* ---------- tabs ---------- */
+  function renderTabs(){
+    var quick = state.tab !== 'item';
+    $('tab-quick').setAttribute('aria-selected', String(quick));
+    $('tab-item').setAttribute('aria-selected', String(!quick));
+    $('panel-quick').hidden = !quick;
+    $('panel-item').hidden = quick;
+  }
+
+  function renderAll(){
+    renderSettings();
+    renderTabs();
+    if(state.tab === 'item') renderItem(); else renderQuick();
+  }
+
+  /* ---------- events: settings ---------- */
+  $('currency').addEventListener('change', function(){ state.currency = this.value; renderAll(); save(); });
+  $('tax-rate').addEventListener('input', function(){ state.taxRate = Math.max(0, num(this.value)); renderAll(); save(); });
+  $('rounding').addEventListener('change', function(){ state.rounding = this.value; renderAll(); save(); });
+  $('tip-chips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    if(b.dataset.tip === 'custom'){ state.tipMode = 'custom'; }
+    else { state.tipMode = 'preset'; state.tipPct = parseInt(b.dataset.tip, 10); }
+    renderAll(); save();
+    if(state.tipMode === 'custom'){ try{ $('tip-custom').focus(); }catch(e){} }
+  });
+  $('tip-custom').addEventListener('input', function(){ state.tipMode = 'custom'; state.tipCustom = Math.max(0, Math.min(100, num(this.value))); renderAll(); save(); });
+  $('tipon-seg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    state.tipOn = b.dataset.tipon; renderAll(); save();
+  });
+
+  /* ---------- events: tabs ---------- */
+  $('tab-quick').addEventListener('click', function(){ state.tab = 'quick'; renderAll(); save(); });
+  $('tab-item').addEventListener('click', function(){ state.tab = 'item'; renderAll(); save(); });
+
+  /* ---------- events: quick ---------- */
+  $('bill').addEventListener('input', function(){ state.bill = Math.max(0, num(this.value)); renderQuick(); save(); });
+  function setPeople(v){
+    state.people = clamp(Math.round(v) || 1, 1, 30);
+    $('people').value = state.people;
+    renderQuick(); save();
+  }
+  $('people').addEventListener('input', function(){
+    var v = clamp(Math.round(num(this.value)) || 1, 1, 30);
+    state.people = v; renderQuick(); save();
+  });
+  $('people').addEventListener('blur', function(){ this.value = state.people; });
+  $('people-minus').addEventListener('click', function(){ setPeople(state.people - 1); });
+  $('people-plus').addEventListener('click', function(){ setPeople(state.people + 1); });
+
+  /* ---------- events: itemized ---------- */
+  $('people-list').addEventListener('input', function(e){
+    var el = e.target;
+    if(el.classList.contains('p-name')){
+      var pi = parseInt(el.dataset.pi, 10);
+      if(state.itemPeople[pi]) state.itemPeople[pi].name = el.value.slice(0, 40);
+      renderItem(); save();
+    }else if(el.classList.contains('i-name') || el.classList.contains('i-amt')){
+      var p = parseInt(el.dataset.pi, 10), i = parseInt(el.dataset.ii, 10);
+      if(state.itemPeople[p] && state.itemPeople[p].items[i]){
+        if(el.classList.contains('i-name')) state.itemPeople[p].items[i].name = el.value.slice(0, 80);
+        else state.itemPeople[p].items[i].amount = el.value === '' ? '' : Math.max(0, num(el.value));
+      }
+      renderItem(); save();
+    }
+  });
+  $('people-list').addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.dataset.addItem !== undefined){
+      var pi = parseInt(t.dataset.addItem, 10);
+      if(state.itemPeople[pi]){ state.itemPeople[pi].items.push({ name:'', amount:'' }); renderItem(); save(); }
+    }else if(t.dataset.delItem !== undefined){
+      var parts = t.dataset.delItem.split(':');
+      var p2 = parseInt(parts[0], 10), i2 = parseInt(parts[1], 10);
+      if(state.itemPeople[p2]){
+        state.itemPeople[p2].items.splice(i2, 1);
+        if(!state.itemPeople[p2].items.length) state.itemPeople[p2].items.push({ name:'', amount:'' });
+        renderItem(); save();
+      }
+    }else if(t.dataset.delPerson !== undefined){
+      var p3 = parseInt(t.dataset.delPerson, 10);
+      if(state.itemPeople.length <= 1){ toast('Keep at least one person'); return; }
+      state.itemPeople.splice(p3, 1); renderItem(); save();
+    }
+  });
+  $('add-person').addEventListener('click', function(){
+    if(state.itemPeople.length >= 30){ toast('Up to 30 people'); return; }
+    state.itemPeople.push(defaultPerson(state.itemPeople.length)); renderItem(); save();
+    var cards = document.querySelectorAll('#people-list .person');
+    if(cards.length) cards[cards.length - 1].scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+
+  /* ---------- events: copy ---------- */
+  $('quick-copy').addEventListener('click', function(){
+    copyText(quickSummary()).then(function(ok){ toast(ok ? 'Summary copied — paste it in the group chat' : 'Could not copy — select and copy manually'); });
+  });
+  $('item-copy').addEventListener('click', function(){
+    copyText(itemSummary()).then(function(ok){ toast(ok ? 'Summary copied — paste it in the group chat' : 'Could not copy — select and copy manually'); });
+  });
+
+  /* ---------- init ---------- */
+  load();
+  renderAll();
+})();
+</script>
+<script src="a2hs.js"></script>
+<!-- Private, cookie-less visitor stats (GoatCounter) — dashboard visible only to the logged-in owner -->
+<script data-goatcounter="https://koreansumilim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "SplitNote — Tip & Bill Split Calculator",
+  "short_name": "SplitNote",
+  "description": "Tip calculator and bill splitter: tip on pre-tax or post-tax, rounding up to $1 or nearest $0.50, 1–30 people, itemized split with proportional tax and tip, USD/CAD/GBP/EUR/AUD.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF6EF",
+  "theme_color": "#FBF6EF",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
